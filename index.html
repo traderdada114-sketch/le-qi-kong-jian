@@ -338,7 +338,7 @@
 
       /* ---- timbre (instrument) bar ---- */
       .timbre {
-        display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 6px; align-items: stretch;
+        display: grid; grid-template-columns: auto repeat(6, 1fr); gap: 6px; align-items: stretch;
         background: var(--bg-raise); border: 1px solid var(--line); border-radius: 14px;
         padding: 6px; box-shadow: var(--shadow); margin-bottom: 14px;
       }
@@ -434,15 +434,15 @@
     <div class="wrap">
       <header class="top">
         <h1>乐器空间</h1>
-        <p>一台键盘，一台不用碰的手势特雷门，三种乐器音色随便换：<b>钢琴</b>（真实大钢琴采样）、<b>吉他</b>（拨弦）、<b>小提琴</b>（弓弦揉弦），键盘和特雷门的音域都是 C2–C7 五个八度，61 个音全部有真实采样 —— 为 iPad 触控优化，<b>横屏</b>使用体验更好。特雷门舞台上可以<b>用两只手画出一条音高线并把它固定住</b>当参照；还能<b>录音或录画面</b>保存自己的演奏、放<b>古典乐配乐</b>（卡农、莫扎特、巴赫等，还能调速度）跟着弹。再加<b>自然音阶</b>：两个八度的大调音阶，七个音各一种颜色，结合<b>优律司美</b>的流动色彩，怎么弹都和谐。还新增了<b>AI 重新配器</b>：选一段名曲、或先在键盘上弹一小段自己的旋律，AI 会把它拆成主旋律 / 和声 / 低音三个声部，重新分配钢琴、吉他、小提琴来演奏，并说清它为什么这样配。</p>
+        <p>一台键盘，一台不用碰的手势特雷门，六种乐器音色随便换：<b>钢琴</b>（真实大钢琴采样）、<b>吉他</b>（拨弦）、<b>小提琴</b>（弓弦揉弦）、<b>大提琴</b>（低沉温厚的弓弦）、<b>管乐</b>（带呼吸感的吹奏）、<b>手风琴</b>（簧片加风箱颤音），键盘和特雷门的音域都是 C2–C7 五个八度，61 个音全部有真实采样 —— 为 iPad 触控优化，<b>横屏</b>使用体验更好。特雷门舞台上可以<b>用两只手画出一条音高线并把它固定住</b>当参照；还能<b>录音或录画面</b>保存自己的演奏、放<b>古典乐配乐</b>（卡农、莫扎特、巴赫等，还能调速度）跟着弹。再加<b>自然音阶</b>：两个八度的大调音阶，七个音各一种颜色，结合<b>优律司美</b>的流动色彩，怎么弹都和谐。还新增了<b>AI 重新配器</b>：选一段名曲、或先在键盘上弹一小段自己的旋律，AI 会把它拆成主旋律 / 和声 / 低音三个声部，重新分配钢琴、吉他、小提琴、大提琴、管乐、手风琴来演奏，并说清它为什么这样配。</p>
       </header>
 
       <div class="switch" role="tablist" aria-label="选择乐器">
         <button id="tabPiano" role="tab" aria-selected="true" aria-controls="panelPiano">
-          <span>🎹 键盘演奏<span class="sub">多点触控 · 钢琴 / 吉他 / 小提琴三种音色</span></span>
+          <span>🎹 键盘演奏<span class="sub">多点触控 · 六种乐器音色</span></span>
         </button>
         <button id="tabTheremin" role="tab" aria-selected="false" aria-controls="panelTheremin">
-          <span>🖐️ 手势特雷门<span class="sub">三种音色 · 摄像头双手画线 · 触摸 · 倾斜</span></span>
+          <span>🖐️ 手势特雷门<span class="sub">六种音色 · 摄像头双手画线 · 触摸 · 倾斜</span></span>
         </button>
       </div>
 
@@ -456,6 +456,9 @@
         <button id="timPiano" type="button" aria-pressed="true">🎹 钢琴</button>
         <button id="timGuitar" type="button" aria-pressed="false">🎸 吉他</button>
         <button id="timViolin" type="button" aria-pressed="false">🎻 小提琴</button>
+        <button id="timCello" type="button" aria-pressed="false">𝄢 大提琴</button>
+        <button id="timWind" type="button" aria-pressed="false">🎺 管乐</button>
+        <button id="timAccordion" type="button" aria-pressed="false">🪗 手风琴</button>
       </div>
 
       <div class="studio">
@@ -500,7 +503,7 @@
       <!-- ============ AI RE-ORCHESTRATION ============ -->
       <div class="ai-card" id="aiCard">
         <h3>✨ AI 重新配器</h3>
-        <p class="d">像 Musio 那样：一段现成的旋律，交给 AI 换一套乐器重新演奏。选一段名曲，或者先在下面的键盘上弹一小段你自己的旋律（会被自动记下来），再选一种风格，AI 会把乐曲拆成<b>主旋律 / 和声 / 低音</b>三个声部，重新分配钢琴、吉他、小提琴，改好奏法和力度，并把它的想法说给你听。生成后每一轨还能单独换乐器、调音量。</p>
+        <p class="d">像 Musio 那样：一段现成的旋律，交给 AI 换一套乐器重新演奏。选一段名曲，或者先在下面的键盘上弹一小段你自己的旋律（会被自动记下来），再选一种风格，AI 会把乐曲拆成<b>主旋律 / 和声 / 低音</b>三个声部，重新分配钢琴、吉他、小提琴、大提琴、管乐、手风琴，改好奏法和力度，并把它的想法说给你听。生成后每一轨还能单独换乐器、调音量。</p>
         <div class="row">
           <label class="ctl-group">旋律来源
             <select class="sel" id="aiSource" aria-label="选择要重新配器的旋律">
@@ -524,6 +527,7 @@
             <button type="button" data-style="classic" aria-pressed="false">🎹 古典钢琴</button>
             <button type="button" data-style="jazz" aria-pressed="false">🎷 爵士小馆</button>
             <button type="button" data-style="musicbox" aria-pressed="false">🎠 八音盒梦境</button>
+            <button type="button" data-style="ensemble" aria-pressed="false">🎺 管弦小队</button>
           </div>
         </div>
         <div class="row">
@@ -583,7 +587,7 @@
           </div>
           <div class="keyboard" id="keyboard" aria-label="钢琴键盘"></div>
         </div>
-        <p class="hint">键盘一次摆出 C2–C7 全部 61 个音（五个八度），最低的 C2 到最高的 C7 都能直接点，不用再移调。iPad 上可以多根手指同时按和弦；手指在琴键上滑动可以刮奏（glissando）。力度会跟着按压位置变化：按得越靠下，声音越有力。用上面的「乐器音色」可以换成吉他拨弦或小提琴弓弦（小提琴按住不放会一直拉弓，带揉弦）。打开「自然音阶」后，键盘会变成所选大调的两个八度（do 一路到高音 do，共 15 个音），每个音一种颜色、带唱名，随手弹都是和谐的旋律；八度按钮可以把整个音阶上下移动。</p>
+        <p class="hint">键盘一次摆出 C2–C7 全部 61 个音（五个八度），最低的 C2 到最高的 C7 都能直接点，不用再移调。iPad 上可以多根手指同时按和弦；手指在琴键上滑动可以刮奏（glissando）。力度会跟着按压位置变化：按得越靠下，声音越有力。用上面的「乐器音色」可以换成吉他拨弦、小提琴或大提琴弓弦、管乐吹奏、手风琴簧片（持续型音色按住不放会一直发声：弦乐带揉弦、管乐带呼吸感、手风琴带风箱颤音）。打开「自然音阶」后，键盘会变成所选大调的两个八度（do 一路到高音 do，共 15 个音），每个音一种颜色、带唱名，随手弹都是和谐的旋律；八度按钮可以把整个音阶上下移动。</p>
       </section>
 
       <!-- ============ THEREMIN ============ -->
@@ -642,7 +646,7 @@
           <ul>
             <li><b>视觉特效</b>：舞台背景是横向音高线，当前音高那条会发光；换音时音名会从指尖 / 光球处浮起，指尖拖出光轨，周围还有粒子火花。摄像头模式下画面铺满舞台，并叠加绿色手部骨架。</li>
             <li><b>空中拉弦</b>：摄像头模式下，两只手都做「捏合」（拇指尖碰食指尖，捏合点会亮起金色圈），拉开距离就在空中拉出一条带刻度的发光弦，弦两端各有一个圆点；松开捏合，弦就固定在空中不动。触摸模式下用两根手指按住台面拉开、松手，效果一样。可以同时拉好几条弦（白、绿、粉、黄轮流变色，最多 8 条），高度和角度都由你拉开的位置决定，弦的音高由它的高度决定并标在弦上。用手指扫过或点一下固定的弦，它会像真弦一样振动、发亮、冒粒子火花，并用当前乐器音色发出那个音；捏住 / 按住弦两端的圆点拖动，可以移动整条弦的位置和角度，音高会跟着变。</li>
-            <li><b>换乐器</b>：舞台上方选「吉他」就是拨弦声，选「小提琴」就是拉弓声（滑音更连贯），特雷门和键盘共用这个音色。</li>
+            <li><b>换乐器</b>：舞台上方选「吉他」就是拨弦声，选「小提琴」「大提琴」就是拉弓声（滑音更连贯，大提琴更低沉），选「管乐」是带呼吸感的吹奏声，选「手风琴」是簧片声加风箱颤音，特雷门和键盘共用这个音色。</li>
             <li><b>自然音阶 × 优律司美</b>：打开「自然音阶」后，音高只落在所选大调的七个音上，横跨 C2–C7 五个八度；舞台上只剩下这七个音的音高线，do 红、re 橙、mi 黄、fa 绿、sol 青、la 蓝、si 紫，光球和光轨会染上当前音的颜色 —— 像优律司美一样，用流动的动作把音阶画出来、让声音被看见。</li>
             <li><b>摄像头手势</b>：点「摄像头手势」并允许相机权限。一只手上下移动控制音高，另一只手张开 / 握紧控制音量，双手合拢即静音 —— 和原版 Air Theremin 一样的玩法。</li>
             <li><b>触摸控制</b>：在台面上按住拖动，上下定音调、左右定音量，松手静音。没摄像头时用这个。</li>
@@ -659,7 +663,7 @@
         </div>
       </section>
 
-      <footer class="foot">钢琴音色来自真实大钢琴采样（MusyngKite 音色库），吉他与小提琴为本机合成音色，配乐曲目均为公有领域的古典名曲；全部在设备本地播放，录音和录像只保存在本机、由你自己下载，不上传任何音频或画面，摄像头画面只在本机用于识别手势和录制舞台画面。</footer>
+      <footer class="foot">钢琴音色来自真实大钢琴采样（MusyngKite 音色库），吉他、小提琴、大提琴、管乐与手风琴为本机合成音色，配乐曲目均为公有领域的古典名曲；全部在设备本地播放，录音和录像只保存在本机、由你自己下载，不上传任何音频或画面，摄像头画面只在本机用于识别手势和录制舞台画面。</footer>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
@@ -955,12 +959,15 @@
         for (var m = 36; m <= 96; m++) loadSample(m); // the whole C2–C7 sample range
         if (pianoScaleMode) { var sms = scaleMidis(); for (var i = 0; i < sms.length; i++) loadSample(sms[i]); }
       }
-      /* ================= Instrument timbres: piano / guitar / violin =================
+      /* ================= Instrument timbres: piano / guitar / violin / cello / wind / accordion =================
          Piano uses the real samples. Guitar is a Karplus–Strong plucked
          string rendered per note; violin is a bowed saw voice with
-         vibrato that sustains while the key is held. The theremin script
-         reads the same `timbre` and `guitarBuffer` globals. */
-      var timbre = "piano"; // piano | guitar | violin
+         vibrato that sustains while the key is held. Cello is the same
+         bowed idea, darker and slower; wind is a breathy blown voice;
+         accordion is detuned musette reeds with a bellows tremolo.
+         The theremin script reads the same `timbre` and `guitarBuffer`
+         globals. */
+      var timbre = "piano"; // piano | guitar | violin | cello | wind | accordion
       var guitarBufs = {};
       function guitarBuffer(midi) {
         if (guitarBufs[midi]) return guitarBufs[midi];
@@ -1018,6 +1025,116 @@
         voices[midi] = makeViolinVoice(midi, velocity, pianoBus);
       }
 
+      /* ---- cello: bowed string like the violin, but darker — lower
+         lowpass, slower bow attack, wider slower vibrato, plus a
+         triangle fundamental for body warmth. ---- */
+      function makeCelloVoice(midi, velocity, dest) {
+        var f = midiFreq(midi), now = AC.currentTime;
+        var g = AC.createGain(); g.gain.value = 0.0001;
+        var lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1500; lp.Q.value = 0.5;
+        lp.connect(g); g.connect(dest);
+        var oscs = [], ratios = [1, 1, 1];
+        [-5, 5].forEach(function (cents) {
+          var o = AC.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = cents;
+          var og = AC.createGain(); og.gain.value = 0.42;
+          o.connect(og); og.connect(lp); o.start(now); oscs.push(o);
+        });
+        var body = AC.createOscillator(); body.type = "triangle"; body.frequency.value = f;
+        var bg = AC.createGain(); bg.gain.value = 0.3;
+        body.connect(bg); bg.connect(lp); body.start(now); oscs.push(body);
+        var lfo = AC.createOscillator(); lfo.frequency.value = 5.0;
+        var vib = AC.createGain(); vib.gain.value = 0;
+        lfo.connect(vib);
+        oscs.forEach(function (o) { vib.connect(o.frequency); });
+        lfo.start(now);
+        vib.gain.setTargetAtTime(f * 0.005, now + 0.45, 0.3);
+        var peak = 0.36 * velocity;
+        g.gain.exponentialRampToValueAtTime(peak, now + 0.16);
+        oscs.push(lfo);
+        return { srcs: oscs, gain: g, sampled: false, type: "cello", ratios: ratios, startedAt: now };
+      }
+
+      /* ---- wind （管乐）: a breathy blown voice — mostly fundamental
+         with soft upper harmonics, a whisper of band-passed breath
+         noise that swells with the note, gentle vibrato. ---- */
+      var noiseBufCache = null;
+      function noiseBuffer() {
+        if (noiseBufCache) return noiseBufCache;
+        var sr = AC.sampleRate, len = Math.floor(sr * 2);
+        var buf = AC.createBuffer(1, len, sr);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        noiseBufCache = buf;
+        return buf;
+      }
+      function makeWindVoice(midi, velocity, dest) {
+        var f = midiFreq(midi), now = AC.currentTime;
+        var g = AC.createGain(); g.gain.value = 0.0001;
+        var lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2100; lp.Q.value = 0.3;
+        lp.connect(g); g.connect(dest);
+        var oscs = [], ratios = [1, 2, 3];
+        [[1, 0.8], [2, 0.22], [3, 0.06]].forEach(function (p) {
+          var o = AC.createOscillator(); o.type = "sine"; o.frequency.value = f * p[0];
+          var og = AC.createGain(); og.gain.value = p[1];
+          o.connect(og); og.connect(lp); o.start(now); oscs.push(o);
+        });
+        // breath: looped noise through a bandpass tuned near 2f
+        var ns = AC.createBufferSource(); ns.buffer = noiseBuffer(); ns.loop = true;
+        var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = Math.min(6000, f * 2); bp.Q.value = 0.9;
+        var ng = AC.createGain(); ng.gain.value = 0.05;
+        ns.connect(bp); bp.connect(ng); ng.connect(lp); ns.start(now); oscs.push(ns);
+        var lfo = AC.createOscillator(); lfo.frequency.value = 5.4;
+        var vib = AC.createGain(); vib.gain.value = 0;
+        lfo.connect(vib);
+        for (var vi = 0; vi < 3; vi++) vib.connect(oscs[vi].frequency);
+        lfo.start(now);
+        vib.gain.setTargetAtTime(f * 0.004, now + 0.35, 0.28);
+        var peak = 0.34 * velocity;
+        g.gain.exponentialRampToValueAtTime(peak, now + 0.11);
+        oscs.push(lfo);
+        return { srcs: oscs, gain: g, sampled: false, type: "wind", ratios: ratios, startedAt: now };
+      }
+
+      /* ---- accordion: three musette reeds (detuned −7 / 0 / +7 cents)
+         through a lowpass, with a bellows tremolo — an amplitude LFO
+         around 6 Hz that keeps the tone gently pumping while held. ---- */
+      function makeAccordionVoice(midi, velocity, dest) {
+        var f = midiFreq(midi), now = AC.currentTime;
+        var g = AC.createGain(); g.gain.value = 0.0001;
+        var trem = AC.createGain(); trem.gain.value = 0.92;
+        var lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600; lp.Q.value = 0.4;
+        lp.connect(trem); trem.connect(g); g.connect(dest);
+        var oscs = [], ratios = [1, 1, 1];
+        [[-7, 0.3], [0, 0.34], [7, 0.3]].forEach(function (p) {
+          var o = AC.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = p[0];
+          var og = AC.createGain(); og.gain.value = p[1];
+          o.connect(og); og.connect(lp); o.start(now); oscs.push(o);
+        });
+        var lfo = AC.createOscillator(); lfo.frequency.value = 6.2;
+        var depth = AC.createGain(); depth.gain.value = 0.08;
+        lfo.connect(depth); depth.connect(trem.gain); lfo.start(now);
+        var peak = 0.3 * velocity;
+        g.gain.exponentialRampToValueAtTime(peak, now + 0.05);
+        oscs.push(lfo);
+        return { srcs: oscs, gain: g, sampled: false, type: "accordion", ratios: ratios, startedAt: now };
+      }
+
+      /* Sustained voices share one lifecycle: they sound while held
+         and fade on release (keyboard), and glide between pitches
+         (theremin). */
+      function isSustainedType(t) {
+        return t === "violin" || t === "cello" || t === "wind" || t === "accordion";
+      }
+      function makeSustainedVoice(kind, midi, velocity, dest) {
+        if (kind === "cello") return makeCelloVoice(midi, velocity, dest);
+        if (kind === "wind") return makeWindVoice(midi, velocity, dest);
+        if (kind === "accordion") return makeAccordionVoice(midi, velocity, dest);
+        return makeViolinVoice(midi, velocity, dest);
+      }
+      function sustainedOnVoice(midi, velocity) {
+        voices[midi] = makeSustainedVoice(timbre, midi, velocity, pianoBus);
+      }
+
       function pianoOn(midi, velocity) {
         ensureAudio();
         loadSample(midi);
@@ -1056,6 +1173,7 @@
         })();
         if (timbre === "guitar") { guitarOnVoice(midi, velocity, now); return; }
         if (timbre === "violin") { violinOnVoice(midi, velocity); return; }
+        if (isSustainedType(timbre)) { sustainedOnVoice(midi, velocity); return; }
         var buf = sampleBufs[midi];
         if (buf) {
           var src = AC.createBufferSource(); src.buffer = buf;
@@ -1091,7 +1209,7 @@
         delete voices[midi];
         var el = keyEls[midi]; if (el) el.classList.remove("down");
         if (v.type === "guitar" && !instant) return; // plucked string rings out on its own
-        if (v.type === "violin") {
+        if (isSustainedType(v.type)) {
           var vnow = AC.currentTime;
           try {
             v.gain.gain.cancelScheduledValues(vnow);
@@ -1219,9 +1337,12 @@
       var TIMBRE_BRAND = {
         piano: "大钢琴真实采样 · 每键独立录音",
         guitar: "古典吉他 · 拨弦音色（弦振动合成）",
-        violin: "小提琴 · 弓弦音色 · 带揉弦"
+        violin: "小提琴 · 弓弦音色 · 带揉弦",
+        cello: "大提琴 · 弓弦音色 · 低沉温厚、带揉弦",
+        wind: "管乐 · 气息音色 · 带呼吸感的吹奏",
+        accordion: "手风琴 · 簧片音色 · 带风箱颤音"
       };
-      var timBtns = { piano: document.getElementById("timPiano"), guitar: document.getElementById("timGuitar"), violin: document.getElementById("timViolin") };
+      var timBtns = { piano: document.getElementById("timPiano"), guitar: document.getElementById("timGuitar"), violin: document.getElementById("timViolin"), cello: document.getElementById("timCello"), wind: document.getElementById("timWind"), accordion: document.getElementById("timAccordion") };
       function setTimbre(t) {
         timbre = t;
         Object.keys(timBtns).forEach(function (k) { if (timBtns[k]) timBtns[k].setAttribute("aria-pressed", k === t ? "true" : "false"); });
@@ -1235,6 +1356,9 @@
       timBtns.piano.addEventListener("click", function () { setTimbre("piano"); });
       timBtns.guitar.addEventListener("click", function () { setTimbre("guitar"); });
       timBtns.violin.addEventListener("click", function () { setTimbre("violin"); });
+      timBtns.cello.addEventListener("click", function () { setTimbre("cello"); });
+      timBtns.wind.addEventListener("click", function () { setTimbre("wind"); });
+      timBtns.accordion.addEventListener("click", function () { setTimbre("accordion"); });
 
       /* ================= Recorder: audio-only + video (stage picture + sound) =================
          Audio mode captures the master bus exactly as before.
@@ -2198,18 +2322,21 @@
           };
           return;
         }
-        if (timbre === "violin") {
-          // bowed string: one continuous voice that glides between pitches
+        if (isSustainedType(timbre)) {
+          // sustained voices (violin / cello / wind / accordion): one
+          // continuous voice that glides between pitches
           var vf = midiFreq(baseMidi) * Math.pow(2, bend / 12);
-          if (thVoice && thVoice.type === "violin") {
+          if (thVoice && thVoice.type === timbre) {
             thVoice.baseMidi = baseMidi;
             for (var oi = 0; oi < thVoice.ratios.length; oi++) {
-              thVoice.srcs[oi].frequency.setTargetAtTime(vf * thVoice.ratios[oi], AC.currentTime, 0.07);
+              if (thVoice.srcs[oi] && thVoice.srcs[oi].frequency) {
+                thVoice.srcs[oi].frequency.setTargetAtTime(vf * thVoice.ratios[oi], AC.currentTime, 0.07);
+              }
             }
             return;
           }
           var oldv = thVoice;
-          thVoice = makeViolinVoice(baseMidi, 1.7, thGain);
+          thVoice = makeSustainedVoice(timbre, baseMidi, 1.7, thGain);
           thStopVoice(oldv, 0.05);
           return;
         }
@@ -2276,10 +2403,13 @@
               var nf = midiFreq(base) * Math.pow(2, bend / 12);
               var rr2 = thVoice.ratios || [];
               thVoice.oscs.forEach(function (o, i) { if (i < rr2.length) o.frequency.setTargetAtTime(nf * rr2[i], t, 0.03); });
-            } else if (thVoice.type === "violin" && thVoice.srcs) {
-              // continuous bow glide when only the bend changes
-              thVoice.srcs[0].frequency.setTargetAtTime(f, t, 0.05);
-              thVoice.srcs[1].frequency.setTargetAtTime(f, t, 0.05);
+            } else if (isSustainedType(thVoice.type) && thVoice.srcs && thVoice.ratios) {
+              // continuous glide when only the bend changes
+              for (var bi = 0; bi < thVoice.ratios.length; bi++) {
+                if (thVoice.srcs[bi] && thVoice.srcs[bi].frequency) {
+                  thVoice.srcs[bi].frequency.setTargetAtTime(f * thVoice.ratios[bi], t, 0.05);
+                }
+              }
             }
           }
         }
@@ -2310,7 +2440,7 @@
       }
       function thereminSilence() {
         thHolding = false;
-        if (thVoice && thVoice.type === "violin") { thStopVoice(thVoice, 0.05); thVoice = null; thTargetBase = -1; }
+        if (thVoice && isSustainedType(thVoice.type)) { thStopVoice(thVoice, 0.05); thVoice = null; thTargetBase = -1; }
         fxLastMidi = null;
         if (thMode !== "cam") lastHandsLandmarks = [];
         fxFingerPos = null;
@@ -2718,8 +2848,8 @@
          piece with different instruments and explains its choices):
          pick a built-in melody — or one you just played on the
          keyboard — and a rule-based arranger on this device splits it
-         into lead / harmony / bass, reassigns piano / guitar / violin
-         per style, rewrites the articulation (arpeggio, pad, swing),
+         into lead / harmony / bass, reassigns piano / guitar / violin /
+         cello / wind / accordion per style, rewrites the articulation (arpeggio, pad, swing),
          narrates what it did, and plays the result back track by
          track. Each track's instrument and volume stay editable.
          Everything is computed and played locally; nothing is sent
@@ -2739,14 +2869,15 @@
       var aiSpeedVal = document.getElementById("aiSpeedVal");
       var aiRoll = document.getElementById("aiRoll");
 
-      var INST_NAMES = { piano: "钢琴", guitar: "吉他", violin: "小提琴" };
+      var INST_NAMES = { piano: "钢琴", guitar: "吉他", violin: "小提琴", cello: "大提琴", wind: "管乐", accordion: "手风琴" };
+      var INST_LIST = ["piano", "guitar", "violin", "cello", "wind", "accordion"];
       var AI_STYLES = {
         strings: {
-          name: "弦乐抒情", lead: "violin", harm: "piano", bass: "violin",
+          name: "弦乐抒情", lead: "violin", harm: "piano", bass: "cello",
           tempo: 0.85, harmStyle: "pad", swing: 0,
           leadWhy: "主旋律交给小提琴长弓连奏，换音时带一点滑音、音头过后揉弦慢慢浮起来，最适合唱这种长线条的旋律",
           harmWhy: "和声由钢琴用长音铺底（每个和弦音都拉长、力度压低），像一层垫子托着小提琴",
-          bassWhy: "低音也交给小提琴的低音区，和主旋律同一种音色，整个声场更连成一片"
+          bassWhy: "低音交给大提琴，和小提琴同属弦乐家族但低沉厚实得多，一高一低正好成一对，把整个声场稳稳托住"
         },
         folk: {
           name: "民谣吉他", lead: "guitar", harm: "guitar", bass: "guitar",
@@ -2775,6 +2906,13 @@
           leadWhy: "主旋律整体抬高一个八度、用钢琴最亮的那段音区，速度放慢，像八音盒的金属齿在慢慢梳过音符",
           harmWhy: "和声拆成稀疏的分解音型、力度压得很轻，只留下星星点点的光泽",
           bassWhy: "低音只点根音、留大量空白，让梦境感的留白自己说话"
+        },
+        ensemble: {
+          name: "管弦小队", lead: "wind", harm: "accordion", bass: "cello",
+          tempo: 0.95, harmStyle: "pad", swing: 0,
+          leadWhy: "主旋律交给管乐吹奏，带呼吸感的气息推着旋律走，线条圆润，像乐队里长笛和单簧管在唱歌",
+          harmWhy: "和声交给手风琴用长音铺开，风箱的颤音让和弦像呼吸一样一起一伏，特别有画面感",
+          bassWhy: "低音交给大提琴拉出沉稳的根音线，弓弦的厚度正好压得住管乐和手风琴的亮度"
         }
       };
       var PIECE_INFO = {
@@ -2797,7 +2935,7 @@
       var aiTracks = {
         lead: { timbre: "violin", vol: 0.95, muted: false },
         harm: { timbre: "piano", vol: 0.8, muted: false },
-        bass: { timbre: "violin", vol: 0.9, muted: false }
+        bass: { timbre: "cello", vol: 0.9, muted: false }
       };
 
       /* ---- record the user's own melody from the keyboard ---- */
@@ -2972,7 +3110,7 @@
           row.appendChild(cnt);
           var sel = document.createElement("select");
           sel.className = "sel"; sel.setAttribute("aria-label", td.name + "的乐器");
-          ["piano", "guitar", "violin"].forEach(function (inst) {
+          INST_LIST.forEach(function (inst) {
             var op = document.createElement("option");
             op.value = inst; op.textContent = INST_NAMES[inst];
             if (st.timbre === inst) op.selected = true;
@@ -3045,6 +3183,59 @@
           g.gain.exponentialRampToValueAtTime(peak, when + 0.09);
           g.gain.setTargetAtTime(0.0001, when + Math.max(0.12, durSec - 0.1), 0.1);
           oscs.forEach(function (o) { try { o.stop(when + durSec + 0.7); } catch (e) {} });
+          return;
+        }
+        if (timbre === "cello" || timbre === "wind" || timbre === "accordion") {
+          // sustained voices with the same recipes as the live keyboard
+          // voices, but started/stopped on the scheduler's clock
+          var cf = midiFreq(midi);
+          var cg = AC.createGain(); cg.gain.value = 0.0001;
+          var clp = AC.createBiquadFilter(); clp.type = "lowpass"; clp.Q.value = 0.4;
+          var spec = {
+            cello: { lp: 1500, attack: 0.16, peak: 0.38, vibRate: 5.0, vibAmt: 0.005, vibDelay: 0.45, trem: 0,
+              voices: [["sawtooth", 1, -5, 0.42], ["sawtooth", 1, 5, 0.42], ["triangle", 1, 0, 0.3]] },
+            wind: { lp: 2100, attack: 0.11, peak: 0.36, vibRate: 5.4, vibAmt: 0.004, vibDelay: 0.35, trem: 0,
+              voices: [["sine", 1, 0, 0.8], ["sine", 2, 0, 0.22], ["sine", 3, 0, 0.06]] },
+            accordion: { lp: 2600, attack: 0.05, peak: 0.32, vibRate: 0, vibAmt: 0, vibDelay: 0, trem: 6.2,
+              voices: [["sawtooth", 1, -7, 0.3], ["sawtooth", 1, 0, 0.34], ["sawtooth", 1, 7, 0.3]] }
+          }[timbre];
+          clp.frequency.value = spec.lp;
+          var tremGain = null;
+          if (spec.trem) {
+            tremGain = AC.createGain(); tremGain.gain.value = 0.92;
+            clp.connect(tremGain); tremGain.connect(cg);
+          } else {
+            clp.connect(cg);
+          }
+          cg.connect(arrBus);
+          var coscs = [];
+          spec.voices.forEach(function (vv) {
+            var o = AC.createOscillator(); o.type = vv[0]; o.frequency.value = cf * vv[1]; o.detune.value = vv[2];
+            var og = AC.createGain(); og.gain.value = vv[3];
+            o.connect(og); og.connect(clp); o.start(when); coscs.push(o);
+          });
+          if (timbre === "wind") {
+            var ns = AC.createBufferSource(); ns.buffer = noiseBuffer(); ns.loop = true;
+            var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = Math.min(6000, cf * 2); bp.Q.value = 0.9;
+            var ng = AC.createGain(); ng.gain.value = 0.05;
+            ns.connect(bp); bp.connect(ng); ng.connect(clp); ns.start(when); coscs.push(ns);
+          }
+          if (spec.vibRate) {
+            var clfo = AC.createOscillator(); clfo.frequency.value = spec.vibRate;
+            var cvib = AC.createGain(); cvib.gain.value = 0;
+            clfo.connect(cvib);
+            spec.voices.forEach(function (vv, vi2) { if (coscs[vi2]) cvib.connect(coscs[vi2].frequency); });
+            clfo.start(when); coscs.push(clfo);
+            cvib.gain.setTargetAtTime(cf * spec.vibAmt, when + spec.vibDelay, 0.28);
+          }
+          if (spec.trem && tremGain) {
+            var tlfo = AC.createOscillator(); tlfo.frequency.value = spec.trem;
+            var tdepth = AC.createGain(); tdepth.gain.value = 0.08;
+            tlfo.connect(tdepth); tdepth.connect(tremGain.gain); tlfo.start(when); coscs.push(tlfo);
+          }
+          cg.gain.exponentialRampToValueAtTime(Math.max(0.02, spec.peak * v), when + spec.attack);
+          cg.gain.setTargetAtTime(0.0001, when + Math.max(0.12, durSec - 0.1), 0.1);
+          coscs.forEach(function (o) { try { o.stop(when + durSec + 0.7); } catch (e) {} });
           return;
         }
         // piano: real sample if loaded, harmonic synth otherwise
